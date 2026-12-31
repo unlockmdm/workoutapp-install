@@ -1,0 +1,21 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Join my group on WorkoutApp</title>
+<style>body{font-family:-apple-system,sans-serif;background:#FFC93C;color:#1B1712;text-align:center;padding:48px 24px}a.b{display:inline-block;background:#1B1712;color:#fff;font-size:22px;font-weight:700;padding:20px 36px;border-radius:22px;text-decoration:none;margin:12px 0}a.w{background:#fff;color:#1B1712}p{font-size:17px;line-height:1.45;max-width:420px;margin:12px auto}.code{display:inline-block;background:#fff;border:4px solid #1B1712;border-radius:22px;font-size:40px;font-weight:900;letter-spacing:2px;padding:14px 26px;margin:18px 0}</style></head>
+<body><h1>Gus wants you in.</h1>
+<p>Your friend's group code:</p>
+<div class="code" id="code">GUS-????</div>
+<div><a class="b" id="open" href="gusworkout://join">Open the app</a></div>
+<div><a class="b w" href="https://unlockmdm.github.io/workoutapp-install/">Install WorkoutApp</a></div>
+<p>Already have the app? It opens on its own. If not, install it, then tap <b>A friend invited me</b> and type the code.</p>
+<script>
+(function () {
+  var raw = new URLSearchParams(location.search).get("code") || "";
+  var digits = raw.replace(/[^0-9]/g, "").slice(-4);
+  if (digits.length !== 4) { document.getElementById("code").textContent = "No code in this link"; return; }
+  var code = "GUS-" + digits;
+  var link = "gusworkout://join/" + code;
+  document.getElementById("code").textContent = code;
+  document.getElementById("open").href = link;
+  // Try the app straight away. If it isn't installed, nothing happens and the page stays.
+  setTimeout(function () { location.href = link; }, 300);
+})();
+</script></body></html>
