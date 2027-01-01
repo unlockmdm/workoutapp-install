@@ -4,8 +4,9 @@
 <p>Your friend's group code:</p>
 <div class="code" id="code">GUS-????</div>
 <div><a class="b" id="open" href="gusworkout://join">Open the app</a></div>
+<div><a class="b w" id="copy" href="#">Copy the code</a></div>
 <div><a class="b w" href="https://unlockmdm.github.io/workoutapp-install/">Install WorkoutApp</a></div>
-<p>Already have the app? It opens on its own. If not, install it, then tap <b>A friend invited me</b> and type the code.</p>
+<p>Already have the app? It opens on its own. If not, copy the code, install the app, then tap <b>A friend invited me</b> and paste it.</p>
 <script>
 (function () {
   var raw = new URLSearchParams(location.search).get("code") || "";
@@ -15,6 +16,11 @@
   var link = "gusworkout://join/" + code;
   document.getElementById("code").textContent = code;
   document.getElementById("open").href = link;
+  var copy = document.getElementById("copy");
+  copy.addEventListener("click", function (e) {
+    e.preventDefault();
+    navigator.clipboard.writeText(code).then(function () { copy.textContent = "Copied " + code; }, function () { copy.textContent = code; });
+  });
   // Try the app straight away. If it isn't installed, nothing happens and the page stays.
   setTimeout(function () { location.href = link; }, 300);
 })();
